@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b16">
+  <title>Unknown Talk BD 71</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="brand">
+      <div class="logo">?</div>
+      <div>
+        <h1>Unknown Talk <span>BD 71</span></h1>
+        <p>কথা বলো, পরিচয় গোপন থাকুক।</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="status-row">
+        <span class="status-dot" id="dot"></span>
+        <span id="status">চ্যাট শুরু করতে প্রস্তুত</span>
+      </div>
+
+      <div class="welcome" id="welcome">
+        <div class="bubble-icon">☁</div>
+        <h2>একজন Stranger-এর সাথে কথা বলো</h2>
+        <p>কোনো নাম বা প্রোফাইল লাগবে না। Start Chat চাপলে একজন অপেক্ষমাণ ব্যবহারকারীর সঙ্গে Match করার চেষ্টা হবে।</p>
+        <button class="primary" id="start">Start Chat</button>
+      </div>
+
+      <div class="chat-area hidden" id="chatArea">
+        <div class="messages" id="messages">
+          <div class="system-msg">তোমরা এখন Anonymous Chat-এ যুক্ত। ভদ্রভাবে কথা বলো এবং ব্যক্তিগত তথ্য শেয়ার করো না।</div>
+        </div>
+        <form id="messageForm" class="composer">
+          <input id="messageInput" maxlength="1000" autocomplete="off" placeholder="তোমার মেসেজ লিখো..." required>
+          <button class="send" type="submit" aria-label="Send">➤</button>
+        </form>
+      </div>
+
+      <div class="actions hidden" id="actions">
+        <button class="secondary" id="next">Next Stranger</button>
+        <button class="danger" id="leave">Leave Chat</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>Anonymous মানেই নিরাপদ—এমন নয়। ফোন নম্বর, ঠিকানা, স্কুল বা ব্যক্তিগত ছবি শেয়ার কোরো না।</p>
+      <small>Unknown Talk BD 71 · Beta</small>
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

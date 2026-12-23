@@ -1,0 +1,30 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "waiting": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "rooms": {
+      "$roomId": {
+        ".read": "auth != null && data.child('members').child(auth.uid).val() == true",
+        ".write": "auth != null && (data.child('members').child(auth.uid).val() == true || newData.child('members').child(auth.uid).val() == true)",
+        "messages": {
+          "$messageId": {
+            ".write": "auth != null && root.child('rooms').child($roomId).child('members').child(auth.uid).val() == true",
+            ".validate": "newData.hasChildren(['sender','text']) && newData.child('sender').val() == auth.uid && newData.child('text').isString() && newData.child('text').val().length <= 1000"
+          }
+        }
+      }
+    }
+  }
+}
